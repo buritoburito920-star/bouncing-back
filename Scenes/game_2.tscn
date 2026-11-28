@@ -632,4 +632,7 @@ position = Vector2(1371, -74)
 [node name="Enemy_ptp2" parent="." unique_id=1689045950 instance=ExtResource("7_yy8vp")]
 position = Vector2(1257, -74)
 
+[node name="Enemy_ptp3" parent="." unique_id=1522498693 instance=ExtResource("7_yy8vp")]
+position = Vector2(-68, -5)
+
 [connection signal="body_entered" from="Falling_death" to="Game_maneger" method="_on_falling_death_body_entered"]

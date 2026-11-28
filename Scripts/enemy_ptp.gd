@@ -6,6 +6,8 @@ extends Node2D
 var direction = 1
 var health := 3
 var last_position := 0
+var knockback_dir = 0
+
 
 const SPEED := 60
 const POSITION_LIMIT_R := 50
@@ -13,8 +15,8 @@ const POSITION_LIMIT_L := -50
 const knockbackx := 20
 const knockbacky := 20
 
-
 func _process(delta: float) -> void:
+	knockback_dir = Global.attack_knockback_direction
 	animated_sprite_2d.position.x += SPEED * direction * delta
 	animated_sprite_2d.play("Walk")
 	if animated_sprite_2d.position.x >= POSITION_LIMIT_R:
@@ -38,7 +40,7 @@ func _on_enemy_ptp_body_entered(body: Node2D) -> void:
 
 func _on_modulate_timer_timeout() -> void:
 	animated_sprite_2d.modulate = Color.WHITE
-	animated_sprite_2d.position.x += knockbackx
+	animated_sprite_2d.position.x += knockbackx * direction
 	animated_sprite_2d.position.y += knockbacky
 	animated_sprite_2d.position.y = last_position
 
@@ -47,3 +49,5 @@ func _on_test_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
 		Global.health -= 1
 		print(Global.health)
+		if Global.health <= 0:
+			get_tree().change_scene_to_file("res://Scenes/death_screen.tscn")

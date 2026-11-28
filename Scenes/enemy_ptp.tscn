@@ -62,7 +62,7 @@ animations = [{
 size = Vector2(9.75, 11)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wqfn2"]
-size = Vector2(16, 15)
+size = Vector2(10, 11)
 
 [node name="Enemy_ptp" type="Node2D" unique_id=1991807099]
 script = ExtResource("1_wqfn2")
@@ -86,7 +86,7 @@ position = Vector2(-1, 8)
 
 [node name="Enemy" type="CollisionShape2D" parent="AnimatedSprite2D/Test" unique_id=313989646]
 z_index = 1
-position = Vector2(1, -7.5)
+position = Vector2(1, -6.5)
 shape = SubResource("RectangleShape2D_wqfn2")
 
 [node name="Modulate_timer" type="Timer" parent="." unique_id=443517987]

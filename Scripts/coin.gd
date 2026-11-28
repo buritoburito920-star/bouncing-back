@@ -8,5 +8,7 @@ func _ready() -> void:
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
 		Global.coins += 1
+		Global.points += 100
 		queue_free()
 		print(Global.coins)
+		print(Global.points)

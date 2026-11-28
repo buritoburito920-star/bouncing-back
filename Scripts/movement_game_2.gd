@@ -13,7 +13,9 @@ extends Node
 @onready var attack: AnimatedSprite2D = $"../Attack"
 @onready var attack_timer: Timer = $"../Attack_timer"
 @onready var test: CollisionShape2D = $"../Attack2/CollsionShape2D"
-@onready var modulate_timer: Timer = $"../modulate_timer"
+@onready var modulate_timer: Timer = $"../Modulate_timer"
+@onready var knock_back_timer: Timer = $"../KnockBack_timer"
+
 
 
 enum STATE {
@@ -29,6 +31,7 @@ enum STATE {
 	WALL_CLIMB,
 	DASH,
 	TURNING,
+	KNOCKBACK,
 }
 var active_state := STATE.FALL
 @onready var animated_sprite_2d: AnimatedSprite2D = %AnimatedSprite2D
@@ -60,6 +63,8 @@ const DASH_VELOCITY := 600
 const SPRINT_VELOCITY := 250
 const SPRINT_ACCEL := 1200
 const FLOAT_ACCEL := 700
+const KNOCKBACK_VELOCITY_Y := -200
+const KNOCKBACK_VELOCITY_X := 600
 
 
 func _ready() -> void:
@@ -155,6 +160,10 @@ func switch_state(to_state: STATE) -> void:
 			
 		STATE.TURNING:
 			set_facing_direction(-facing_direction)
+		
+		STATE.KNOCKBACK:
+			player.velocity.y = KNOCKBACK_VELOCITY_Y
+			player.velocity.x = KNOCKBACK_VELOCITY_X
 		
 func process_state(delta: float) -> void:
 	match active_state:
@@ -323,6 +332,12 @@ func process_state(delta: float) -> void:
 				is_sprinting = false
 				switch_state(STATE.JUMP)
 				
+		STATE.KNOCKBACK:
+			set_facing_direction(-facing_direction)
+			handle_movement()
+			if not player.is_on_floor():
+				switch_state(STATE.FALL)
+				
 	if Input.is_action_just_pressed("zoom in"):
 		if camera.zoom.x <= 5:
 			camera.zoom.x += 1
@@ -350,6 +365,12 @@ func process_state(delta: float) -> void:
 					attack.flip_h = false
 					attack.position.x = 22
 					test.position.x = 22
+	Global.attack_knockback_direction = facing_direction
+	if Global.health < health:
+		health = Global.health
+		switch_state(STATE.KNOCKBACK)
+		animated_sprite_2d.self_modulate = Color.RED
+		modulate_timer.start()
 			
 			
 func handle_movement(input_direction: float = 0, horizontal_velocity: float = WALK_VELOCITY, step: float = WALK_VELOCITY) -> void:
@@ -415,8 +436,5 @@ func _on_attack_animation_finished() -> void:
 	attack.visible = false
 
 
-func _on_col_attack_area_entered(area: Area2D) -> void:
-	print(area.name)
-	if area.is_in_group("Enemy_ptp"):
-		print("baaaaah")
-		area.owner.queue_free()
+func _on_modulate_timer_timeout() -> void:
+	animated_sprite_2d.self_modulate = Color.WHITE
