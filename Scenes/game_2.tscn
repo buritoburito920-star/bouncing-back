@@ -7,6 +7,8 @@
 [ext_resource type="Script" uid="uid://bhkvyynx0xc44" path="res://Scripts/game_maneger2.gd" id="5_2g0cp"]
 [ext_resource type="FontFile" uid="uid://c7f6yrgsgw4mh" path="res://Assets/Fonts/PixelOperator8.ttf" id="6_iqjhd"]
 [ext_resource type="PackedScene" uid="uid://ua7k6rcki1o5" path="res://Scenes/enemy_ptp.tscn" id="7_yy8vp"]
+[ext_resource type="Texture2D" uid="uid://cgyby4bn5lir" path="res://Assets/Sprites/Maptiles/tilemap_packed.png" id="8_cw6qx"]
+[ext_resource type="PackedScene" uid="uid://c6gu6jrgr0jqh" path="res://Scenes/coin.tscn" id="9_pej7n"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_b0pau"]
 texture = ExtResource("2_vs030")
@@ -474,7 +476,7 @@ tile_size = Vector2i(18, 18)
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_b0pau")
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_yy8vp"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_cw6qx"]
 resource_local_to_scene = true
 atlas = ExtResource("2_vs030")
 region = Rect2(112, 16, 16, 16)
@@ -482,15 +484,33 @@ region = Rect2(112, 16, 16, 16)
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_1gqpt"]
 distance = -177.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_euurl"]
+resource_local_to_scene = true
+atlas = ExtResource("8_cw6qx")
+region = Rect2(72, 36, 18, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ipu40"]
+resource_local_to_scene = true
+atlas = ExtResource("8_cw6qx")
+region = Rect2(72, 36, 18, 18)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_v158k"]
+load_path = "res://.godot/imported/tilemap_packed.png-5a39394c7e2f4330b79d32cf25694cdc.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6aa8m"]
+resource_local_to_scene = true
+atlas = SubResource("CompressedTexture2D_v158k")
+region = Rect2(72, 36, 18, 18)
+
 [node name="game2" type="Node2D" unique_id=2038855677]
 script = ExtResource("1_b0pau")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1700694469]
 z_index = -1
-offset_left = -2027.0
-offset_top = -2017.0
-offset_right = 7212.0
-offset_bottom = 1338.0
+offset_left = -2006.0
+offset_top = -1687.0
+offset_right = 7233.0
+offset_bottom = 1668.0
 color = Color(0.13333334, 0.13725491, 0.13725491, 1)
 
 [node name="Labels" type="Node" parent="." unique_id=1273839515]
@@ -597,6 +617,21 @@ text = "Coins
 increase your points."
 horizontal_alignment = 1
 
+[node name="Label8" type="Label" parent="Labels" unique_id=1471452713]
+z_index = -1
+offset_left = 785.0
+offset_top = -135.0
+offset_right = 943.0
+offset_bottom = -83.0
+theme_override_colors/font_color = Color(0.5705783, 0.57057834, 0.57057834, 1)
+theme_override_fonts/font = ExtResource("6_iqjhd")
+theme_override_font_sizes/font_size = 8
+text = "You can dash by clicking
+shift holding shift
+on the ground you dash to
+sprint."
+horizontal_alignment = 1
+
 [node name="TileMap" type="TileMap" parent="." unique_id=1072178677]
 position = Vector2(11, -4)
 tile_set = SubResource("TileSet_1gqpt")
@@ -615,7 +650,7 @@ rotation_smoothing_enabled = true
 
 [node name="LuckyBlock" parent="lucky_blocks" unique_id=1273817338 instance=ExtResource("3_vs030")]
 position = Vector2(641, -125)
-Used_texture = SubResource("AtlasTexture_yy8vp")
+Used_texture = SubResource("AtlasTexture_cw6qx")
 Lucky_Block_ID = "1"
 
 [node name="Falling_death" type="Area2D" parent="." unique_id=1168802977]
@@ -626,13 +661,63 @@ shape = SubResource("WorldBoundaryShape2D_1gqpt")
 [node name="Game_maneger" type="Node" parent="." unique_id=116339095]
 script = ExtResource("5_2g0cp")
 
-[node name="Enemy_ptp" parent="." unique_id=1991807099 instance=ExtResource("7_yy8vp")]
+[node name="Hearts" type="HBoxContainer" parent="." unique_id=1907340381]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Heart2" type="CanvasLayer" parent="Hearts" unique_id=1784118364]
+
+[node name="TextureRect" type="TextureRect" parent="Hearts/Heart2" unique_id=2136541492]
+offset_left = 24.0
+offset_top = 32.0
+offset_right = 42.0
+offset_bottom = 50.0
+scale = Vector2(3, 3)
+texture = SubResource("AtlasTexture_euurl")
+stretch_mode = 5
+
+[node name="Heart" type="CanvasLayer" parent="Hearts" unique_id=1005118953]
+
+[node name="TextureRect" type="TextureRect" parent="Hearts/Heart" unique_id=894655791]
+offset_left = 72.0
+offset_top = 32.0
+offset_right = 90.0
+offset_bottom = 50.0
+scale = Vector2(3, 3)
+texture = SubResource("AtlasTexture_ipu40")
+stretch_mode = 5
+
+[node name="Heart3" type="CanvasLayer" parent="Hearts" unique_id=1723139871]
+
+[node name="TextureRect" type="TextureRect" parent="Hearts/Heart3" unique_id=1581949515]
+offset_left = 120.0
+offset_top = 32.0
+offset_right = 138.0
+offset_bottom = 50.0
+scale = Vector2(3, 3)
+texture = SubResource("AtlasTexture_6aa8m")
+stretch_mode = 5
+
+[node name="Enemys" type="Node" parent="." unique_id=573252700]
+
+[node name="Enemy_ptp" parent="Enemys" unique_id=1991807099 instance=ExtResource("7_yy8vp")]
 position = Vector2(1371, -74)
 
-[node name="Enemy_ptp2" parent="." unique_id=1689045950 instance=ExtResource("7_yy8vp")]
+[node name="Enemy_ptp2" parent="Enemys" unique_id=1689045950 instance=ExtResource("7_yy8vp")]
 position = Vector2(1257, -74)
 
-[node name="Enemy_ptp3" parent="." unique_id=1522498693 instance=ExtResource("7_yy8vp")]
+[node name="Enemy_ptp3" parent="Enemys" unique_id=1522498693 instance=ExtResource("7_yy8vp")]
 position = Vector2(-68, -5)
+
+[node name="Coins" type="Node" parent="." unique_id=1248469995]
+
+[node name="Coin" parent="Coins" unique_id=913263379 instance=ExtResource("9_pej7n")]
+position = Vector2(785, -97)
+
+[node name="Coin2" parent="Coins" unique_id=1533885249 instance=ExtResource("9_pej7n")]
+position = Vector2(750, -97)
+
+[node name="Coin3" parent="Coins" unique_id=1429593724 instance=ExtResource("9_pej7n")]
+position = Vector2(818, -97)
 
 [connection signal="body_entered" from="Falling_death" to="Game_maneger" method="_on_falling_death_body_entered"]

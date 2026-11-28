@@ -15,7 +15,9 @@ extends Node
 @onready var test: CollisionShape2D = $"../Attack2/CollsionShape2D"
 @onready var modulate_timer: Timer = $"../Modulate_timer"
 @onready var knock_back_timer: Timer = $"../KnockBack_timer"
-
+@onready var hearts: HBoxContainer = $"../../Hearts"
+@onready var animated_sprite_2d: AnimatedSprite2D = %AnimatedSprite2D
+@onready var color_rect: ColorRect = $"../ColorRect"
 
 
 enum STATE {
@@ -34,7 +36,7 @@ enum STATE {
 	KNOCKBACK,
 }
 var active_state := STATE.FALL
-@onready var animated_sprite_2d: AnimatedSprite2D = %AnimatedSprite2D
+@onready var hearts_a = hearts.get_children()
 var can_double_jump := false
 var facing_direction = 1
 var saved_position := Vector2.ZERO
@@ -42,6 +44,7 @@ var can_dash := false
 var dash_jump_buffer := false
 var is_sprinting := false
 var health := 3
+
 
 const FALL_GRAVITY := 1100
 const FALL_VELOCITY := 500
@@ -65,13 +68,15 @@ const SPRINT_ACCEL := 1200
 const FLOAT_ACCEL := 700
 const KNOCKBACK_VELOCITY_Y := -200
 const KNOCKBACK_VELOCITY_X := 600
+const FULL_HEART = 72
+const EMPTY_HEART = 108
 
 
 func _ready() -> void:
+	color_rect.color = Color(1, 0, 0, 0.2)
 	switch_state(active_state)
 	ledge_climber.add_exception(player)
 	attack.visible = false
-	
 	
 
 func _physics_process(delta: float) -> void:
@@ -368,10 +373,16 @@ func process_state(delta: float) -> void:
 	Global.attack_knockback_direction = facing_direction
 	if Global.health < health:
 		health = Global.health
+		change_hearts()
 		switch_state(STATE.KNOCKBACK)
-		animated_sprite_2d.self_modulate = Color.RED
-		modulate_timer.start()
-			
+		overlay()
+		#animated_sprite_2d.self_modulate = Color.RED
+		#modulate_timer.start()
+	
+	if health < Global.health:
+		Global.health = health
+		change_hearts()
+		
 			
 func handle_movement(input_direction: float = 0, horizontal_velocity: float = WALK_VELOCITY, step: float = WALK_VELOCITY) -> void:
 	if input_direction == 0:
@@ -438,3 +449,16 @@ func _on_attack_animation_finished() -> void:
 
 func _on_modulate_timer_timeout() -> void:
 	animated_sprite_2d.self_modulate = Color.WHITE
+
+func change_hearts():
+	for i in range(hearts_a.size()):
+		var atlas = hearts_a[i].get_node("TextureRect").texture as AtlasTexture
+		if i < health:
+			atlas.region.position.x = FULL_HEART
+		else:
+			atlas.region.position.x = EMPTY_HEART
+			
+func overlay():
+	color_rect.visible = true
+	await get_tree().create_timer(0.15).timeout
+	color_rect.visible = false
