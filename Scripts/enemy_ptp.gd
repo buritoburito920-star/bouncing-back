@@ -3,6 +3,8 @@ extends Node2D
 @onready var enemy: CollisionShape2D = $AnimatedSprite2D/Enemy_ptp/Enemy
 @onready var modulate_timer: Timer = $Modulate_timer
 
+@export var coin_kill = false
+
 var direction = 1
 var health := 3
 var last_position := 0
@@ -13,6 +15,7 @@ const SPEED := 60
 const POSITION_LIMIT_R := 50
 const POSITION_LIMIT_L := -50
 const KNOCKBACK_STRENGTH := 150.0
+const coin_scene = preload("res://Scenes/coin.tscn")
 
 func _process(delta: float) -> void:
 	knockback_dir = Global.attack_knockback_direction
@@ -43,6 +46,11 @@ func _on_enemy_ptp_body_entered(body: Node2D) -> void:
 		knockback_velocity = push_dir * KNOCKBACK_STRENGTH
 		if health <= 0:
 			queue_free()
+			if coin_kill:
+				var coin = coin_scene.instantiate()
+				coin.global_position = animated_sprite_2d.global_position
+				get_tree().current_scene.add_child(coin)
+			
 
 
 func _on_modulate_timer_timeout() -> void:

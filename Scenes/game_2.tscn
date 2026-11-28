@@ -708,6 +708,7 @@ position = Vector2(1257, -74)
 
 [node name="Enemy_ptp3" parent="Enemys" unique_id=1522498693 instance=ExtResource("7_yy8vp")]
 position = Vector2(-68, -5)
+coin_kill = true
 
 [node name="Coins" type="Node" parent="." unique_id=1248469995]
 
