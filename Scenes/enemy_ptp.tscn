@@ -61,11 +61,14 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1gqpt"]
 size = Vector2(9.75, 11)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wqfn2"]
+size = Vector2(16, 15)
+
 [node name="Enemy_ptp" type="Node2D" unique_id=1991807099]
 script = ExtResource("1_wqfn2")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=860467877]
-position = Vector2(0, -8)
+position = Vector2(1, -8)
 sprite_frames = SubResource("SpriteFrames_1gqpt")
 animation = &"Walk"
 
@@ -78,4 +81,18 @@ z_index = 1
 position = Vector2(0, -6.5)
 shape = SubResource("RectangleShape2D_1gqpt")
 
+[node name="Test" type="Area2D" parent="AnimatedSprite2D" unique_id=78285269]
+position = Vector2(-1, 8)
+
+[node name="Enemy" type="CollisionShape2D" parent="AnimatedSprite2D/Test" unique_id=313989646]
+z_index = 1
+position = Vector2(1, -7.5)
+shape = SubResource("RectangleShape2D_wqfn2")
+
+[node name="Modulate_timer" type="Timer" parent="." unique_id=443517987]
+wait_time = 0.3
+one_shot = true
+
 [connection signal="body_entered" from="AnimatedSprite2D/Enemy_ptp" to="." method="_on_enemy_ptp_body_entered"]
+[connection signal="body_entered" from="AnimatedSprite2D/Test" to="." method="_on_test_body_entered"]
+[connection signal="timeout" from="Modulate_timer" to="." method="_on_modulate_timer_timeout"]

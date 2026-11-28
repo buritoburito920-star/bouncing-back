@@ -12,7 +12,8 @@ extends Node
 @onready var camera: Camera2D = $"../Camera2D"
 @onready var attack: AnimatedSprite2D = $"../Attack"
 @onready var attack_timer: Timer = $"../Attack_timer"
-@onready var test: CollisionShape2D = $"../Test/CollsionShape2D"
+@onready var test: CollisionShape2D = $"../Attack2/CollsionShape2D"
+@onready var modulate_timer: Timer = $"../modulate_timer"
 
 
 enum STATE {
@@ -37,6 +38,7 @@ var saved_position := Vector2.ZERO
 var can_dash := false
 var dash_jump_buffer := false
 var is_sprinting := false
+var health := 3
 
 const FALL_GRAVITY := 1100
 const FALL_VELOCITY := 500
@@ -338,14 +340,16 @@ func process_state(delta: float) -> void:
 			attack_timer.start()
 	if facing_direction != 0:
 		if facing_direction == -1:
-			attack.flip_h = true
-			attack.position.x = -26
-			test.position.x = -26
+			if attack_timer.time_left <= 0:
+				attack.flip_h = true
+				attack.position.x = -26
+				test.position.x = -26
 		if facing_direction == 1:
-			attack.flip_h = false
 			if attack.position.x == -26:
-				attack.position.x = 22
-				test.position.x = 22
+				if attack_timer.time_left <= 0:
+					attack.flip_h = false
+					attack.position.x = 22
+					test.position.x = 22
 			
 			
 func handle_movement(input_direction: float = 0, horizontal_velocity: float = WALK_VELOCITY, step: float = WALK_VELOCITY) -> void:
