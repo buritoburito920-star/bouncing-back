@@ -2,6 +2,10 @@ extends Node2D
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var enemy: CollisionShape2D = $AnimatedSprite2D/Enemy_ptp/Enemy
 @onready var modulate_timer: Timer = $Modulate_timer
+@onready var right_ledge_cast: RayCast2D = $AnimatedSprite2D/RightLedgeCast
+@onready var right_wall_cast: RayCast2D = $AnimatedSprite2D/RightWallCast
+@onready var left_wall_cast: RayCast2D = $AnimatedSprite2D/LeftWallCast
+@onready var left_ledge_cast: RayCast2D = $AnimatedSprite2D/LeftLedgeCast
 
 @export var coin_kill = false
 
@@ -28,10 +32,21 @@ func _process(delta: float) -> void:
 		if animated_sprite_2d.position.x >= POSITION_LIMIT_R:
 			animated_sprite_2d.flip_h = true
 			direction = -1
-		if animated_sprite_2d.position.x <= POSITION_LIMIT_L:
+		elif animated_sprite_2d.position.x <= POSITION_LIMIT_L:
 			animated_sprite_2d.flip_h = false
 			direction = 1
-
+		elif right_wall_cast.is_colliding() and direction > 0:
+			animated_sprite_2d.flip_h = true
+			direction = -direction
+		elif left_wall_cast.is_colliding() and direction < 0:
+			animated_sprite_2d.flip_h = false
+			direction = -direction
+		elif not right_ledge_cast.is_colliding() and direction > 0:
+			animated_sprite_2d.flip_h = true
+			direction = -direction
+		elif not left_ledge_cast.is_colliding() and direction < 0:
+			animated_sprite_2d.flip_h = false
+			direction = -direction
 
 func _on_enemy_ptp_body_entered(body: Node2D) -> void:
 	last_position = animated_sprite_2d.position.y

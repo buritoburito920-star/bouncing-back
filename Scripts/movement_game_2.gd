@@ -168,7 +168,7 @@ func switch_state(to_state: STATE) -> void:
 		
 		STATE.KNOCKBACK:
 			player.velocity.y = KNOCKBACK_VELOCITY_Y
-			player.velocity.x = KNOCKBACK_VELOCITY_X
+			player.velocity.x = KNOCKBACK_VELOCITY_X * -facing_direction
 		
 func process_state(delta: float) -> void:
 	match active_state:

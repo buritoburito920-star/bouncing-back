@@ -473,10 +473,11 @@ texture = ExtResource("2_vs030")
 
 [sub_resource type="TileSet" id="TileSet_1gqpt"]
 tile_size = Vector2i(18, 18)
-physics_layer_0/collision_layer = 1
+physics_layer_0/collision_layer = 7
+physics_layer_0/collision_mask = 7
 sources/0 = SubResource("TileSetAtlasSource_b0pau")
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_cw6qx"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_pej7n"]
 resource_local_to_scene = true
 atlas = ExtResource("2_vs030")
 region = Rect2(112, 16, 16, 16)
@@ -507,10 +508,10 @@ script = ExtResource("1_b0pau")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1700694469]
 z_index = -1
-offset_left = -2006.0
-offset_top = -1687.0
-offset_right = 7233.0
-offset_bottom = 1668.0
+offset_left = -1824.0
+offset_top = -1704.0
+offset_right = 7415.0
+offset_bottom = 1651.0
 color = Color(0.13333334, 0.13725491, 0.13725491, 1)
 
 [node name="Labels" type="Node" parent="." unique_id=1273839515]
@@ -639,7 +640,7 @@ format = 2
 layer_0/tile_data = PackedInt32Array(65534, 262144, 4, 65535, 327680, 4, 0, 327680, 4, 1, 327680, 4, 2, 327680, 4, 3, 327680, 4, 4, 327680, 4, 5, 327680, 4, 6, 327680, 4, 7, 327680, 4, 8, 327680, 4, 9, 327680, 4, 10, 327680, 4, 11, 327680, 4, 12, 327680, 4, 13, 327680, 4, 14, 327680, 4, 15, 327680, 4, -65521, 458752, 12, -131057, 458752, 12, -196593, 458752, 12, -262129, 458752, 12, -327665, 458752, 12, -393201, 458752, 12, -458737, 458752, 12, -524273, 458752, 12, -589809, 458752, 11, -589808, 524288, 11, -589807, 524288, 11, -262113, 262144, 6, -262112, 327680, 6, -262111, 327680, 6, -262110, 327680, 6, -262109, 327680, 6, -262108, 327680, 6, -262107, 327680, 6, -262106, 327680, 6, -262105, 327680, 6, -262104, 327680, 6, -262103, 327680, 6, -262102, 327680, 6, -262101, 327680, 6, -262100, 327680, 6, -262099, 327680, 6, -262098, 327680, 6, -262097, 393216, 6, -262069, 327680, 7, -262068, 327680, 7, -262067, 327680, 7, -262070, 262144, 7, -262066, 393216, 7, -262077, 327680, 7, -262076, 327680, 7, -262078, 327680, 7, -262079, 327680, 7, -262082, 262144, 7, -262081, 327680, 7, -262080, 327680, 7, -262075, 327680, 7, -262074, 327680, 7, -262073, 327680, 7, -262072, 327680, 7, -262071, 327680, 7)
 
 [node name="Player" parent="." unique_id=749129910 instance=ExtResource("1_pl37j")]
-position = Vector2(39, -39)
+position = Vector2(84, -39)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=211460993]
 zoom = Vector2(3, 3)
@@ -650,7 +651,7 @@ rotation_smoothing_enabled = true
 
 [node name="LuckyBlock" parent="lucky_blocks" unique_id=1273817338 instance=ExtResource("3_vs030")]
 position = Vector2(641, -125)
-Used_texture = SubResource("AtlasTexture_cw6qx")
+Used_texture = SubResource("AtlasTexture_pej7n")
 Lucky_Block_ID = "1"
 
 [node name="Falling_death" type="Area2D" parent="." unique_id=1168802977]
@@ -702,12 +703,13 @@ stretch_mode = 5
 
 [node name="Enemy_ptp" parent="Enemys" unique_id=1991807099 instance=ExtResource("7_yy8vp")]
 position = Vector2(1371, -74)
+coin_kill = true
 
 [node name="Enemy_ptp2" parent="Enemys" unique_id=1689045950 instance=ExtResource("7_yy8vp")]
 position = Vector2(1257, -74)
 
 [node name="Enemy_ptp3" parent="Enemys" unique_id=1522498693 instance=ExtResource("7_yy8vp")]
-position = Vector2(-68, -5)
+position = Vector2(15, -2)
 coin_kill = true
 
 [node name="Coins" type="Node" parent="." unique_id=1248469995]
