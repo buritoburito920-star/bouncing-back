@@ -27,6 +27,7 @@ window/stretch/aspect="expand"
 [file_customization]
 
 folder_colors={
+"res://Assets/Audio/": "pink",
 "res://Assets/Music/": "purple",
 "res://Assets/SFX/": "green",
 "res://Assets/Sprites/": "red",

@@ -7,3 +7,4 @@ var coins = 0
 var health := 3
 var points := 0
 var attack_knockback_direction = 0
+var game_2 = false

@@ -3,3 +3,4 @@ extends Node2D
 
 func _ready() -> void:
 	player.enter_new_area()
+	Global.game_2 = true

@@ -13,4 +13,4 @@ func _process(delta: float) -> void:
 
 
 func add_points():
-	score.text = "Score: " + str(points)
+	score.text = "Points: " + str(points)

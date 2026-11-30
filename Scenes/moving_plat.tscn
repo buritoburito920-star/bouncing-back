@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://wcyv85lu8y34"]
+
+[ext_resource type="Texture2D" uid="uid://bnb7cwi3m8hru" path="res://Assets/Sprites/Maptiles/monochrome_tilemap_transparent_packed.png" id="1_socnb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eljyk"]
+atlas = ExtResource("1_socnb")
+region = Rect2(48, 112, 16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xqk0y"]
+size = Vector2(16, 9)
+
+[node name="AnimatableBody2D" type="AnimatableBody2D" unique_id=2138605665]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=242236318]
+texture = SubResource("AtlasTexture_eljyk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=307526968]
+position = Vector2(0, -3.5)
+shape = SubResource("RectangleShape2D_xqk0y")

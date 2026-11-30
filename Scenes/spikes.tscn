@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bgfgbtnivkr5v"]
+
+[ext_resource type="Script" uid="uid://b61ul5phr4n2u" path="res://Scripts/spikes.gd" id="1_gwqs2"]
+[ext_resource type="Texture2D" uid="uid://bnb7cwi3m8hru" path="res://Assets/Sprites/Maptiles/monochrome_tilemap_transparent_packed.png" id="2_gwqs2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1gqpt"]
+atlas = ExtResource("2_gwqs2")
+region = Rect2(48, 144, 16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1gqpt"]
+size = Vector2(14, 10)
+
+[node name="Spikes" type="Node2D" unique_id=107815134]
+script = ExtResource("1_gwqs2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2045748354]
+texture = SubResource("AtlasTexture_1gqpt")
+
+[node name="Area2D" type="Area2D" parent="Sprite2D" unique_id=901009103]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/Area2D" unique_id=2139129265]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_1gqpt")
+
+[connection signal="body_entered" from="Sprite2D/Area2D" to="." method="_on_area_2d_body_entered"]
