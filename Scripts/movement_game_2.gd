@@ -18,6 +18,8 @@ extends Node
 @onready var hearts: HBoxContainer = $"../../Hearts"
 @onready var animated_sprite_2d: AnimatedSprite2D = %AnimatedSprite2D
 @onready var color_rect: ColorRect = $"../ColorRect"
+@onready var score: Label = $"../../Canvas_score/Score"
+@onready var color_rect_green: ColorRect = $"../ColorRect2"
 
 
 enum STATE {
@@ -74,6 +76,7 @@ const EMPTY_HEART = 108
 
 func _ready() -> void:
 	color_rect.color = Color(1, 0, 0, 0.2)
+	color_rect_green.color = Color(0, 1, 0, 0.2)
 	switch_state(active_state)
 	ledge_climber.add_exception(player)
 	attack.visible = false
@@ -373,15 +376,18 @@ func process_state(delta: float) -> void:
 	Global.attack_knockback_direction = facing_direction
 	if Global.health < health:
 		health = Global.health
-		change_hearts()
+		update_hearts()
 		switch_state(STATE.KNOCKBACK)
-		overlay()
-		#animated_sprite_2d.self_modulate = Color.RED
-		#modulate_timer.start()
+		overlay_red()
+	elif Global.health > health:
+		health = Global.health
+		update_hearts()
+		overlay_green()
 	
 	if health < Global.health:
 		Global.health = health
-		change_hearts()
+		update_hearts()
+		
 		
 			
 func handle_movement(input_direction: float = 0, horizontal_velocity: float = WALK_VELOCITY, step: float = WALK_VELOCITY) -> void:
@@ -450,7 +456,7 @@ func _on_attack_animation_finished() -> void:
 func _on_modulate_timer_timeout() -> void:
 	animated_sprite_2d.self_modulate = Color.WHITE
 
-func change_hearts():
+func update_hearts():
 	for i in range(hearts_a.size()):
 		var atlas = hearts_a[i].get_node("TextureRect").texture as AtlasTexture
 		if i < health:
@@ -458,7 +464,12 @@ func change_hearts():
 		else:
 			atlas.region.position.x = EMPTY_HEART
 			
-func overlay():
+func overlay_red():
 	color_rect.visible = true
 	await get_tree().create_timer(0.15).timeout
 	color_rect.visible = false
+
+func overlay_green():
+	color_rect_green.visible = true
+	await get_tree().create_timer(0.15).timeout
+	color_rect_green.visible = false

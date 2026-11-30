@@ -1,4 +1,5 @@
 extends Node2D
+@onready var score: Label = $"../../Canvas_score/Score"
 
 func _ready() -> void:
 	var tween = create_tween()
@@ -9,6 +10,6 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
 		Global.coins += 1
 		Global.points += 100
-		queue_free()
 		print(Global.coins)
 		print(Global.points)
+		queue_free()

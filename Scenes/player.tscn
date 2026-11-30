@@ -404,6 +404,8 @@ process_callback = 0
 one_shot = true
 
 [node name="Attack2" type="CharacterBody2D" parent="." unique_id=235053047]
+collision_layer = 7
+collision_mask = 7
 
 [node name="CollsionShape2D" type="CollisionShape2D" parent="Attack2" unique_id=685043722]
 position = Vector2(28, -11)
@@ -417,20 +419,20 @@ one_shot = true
 
 [node name="KnockBack_timer" type="Timer" parent="." unique_id=1668889019]
 
-[node name="White_overlay" type="AnimatedSprite2D" parent="." unique_id=938009312]
-visible = false
-visibility_layer = 2
-position = Vector2(-1, -16)
-sprite_frames = SubResource("SpriteFrames_1gqpt")
-animation = &"Wall_slide"
-autoplay = "Idle"
-
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1442222459]
 visible = false
-offset_left = -313.0
-offset_top = -183.0
-offset_right = 351.0
-offset_bottom = 161.0
+offset_left = -1532.0
+offset_top = -972.0
+offset_right = 1513.0
+offset_bottom = 926.0
+color = Color(0.8154249, 0, 0.18661082, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1332197894]
+visible = false
+offset_left = -2054.0
+offset_top = -1102.0
+offset_right = 2121.0
+offset_bottom = 1397.0
 color = Color(0.8154249, 0, 0.18661082, 1)
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://cpgu2csd6ch46"]
+
+[ext_resource type="Texture2D" uid="uid://bnb7cwi3m8hru" path="res://Assets/Sprites/Maptiles/monochrome_tilemap_transparent_packed.png" id="1_452e1"]
+[ext_resource type="Script" uid="uid://d4bo3wu76tfii" path="res://Scripts/heart.gd" id="1_v4aiu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v4aiu"]
+atlas = ExtResource("1_452e1")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jgxw8"]
+atlas = ExtResource("1_452e1")
+region = Rect2(16, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rycqq"]
+atlas = ExtResource("1_452e1")
+region = Rect2(32, 32, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1gqpt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v4aiu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jgxw8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rycqq")
+}],
+"loop": 2,
+"name": &"Idle",
+"speed": 6.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1gqpt"]
+radius = 5.0
+
+[node name="Heart" type="Node2D" unique_id=483241445]
+script = ExtResource("1_v4aiu")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1200427558]
+sprite_frames = SubResource("SpriteFrames_1gqpt")
+animation = &"Idle"
+autoplay = "Idle"
+frame_progress = 0.078517534
+
+[node name="Area2D" type="Area2D" parent="AnimatedSprite2D" unique_id=429264712]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatedSprite2D/Area2D" unique_id=1659553855]
+shape = SubResource("CircleShape2D_1gqpt")
+
+[connection signal="body_entered" from="AnimatedSprite2D/Area2D" to="." method="_on_area_2d_body_entered"]

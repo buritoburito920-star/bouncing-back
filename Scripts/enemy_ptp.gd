@@ -8,6 +8,7 @@ extends Node2D
 @onready var left_ledge_cast: RayCast2D = $AnimatedSprite2D/LeftLedgeCast
 
 @export var coin_kill = false
+@export var heart_kill = false
 
 var direction = 1
 var health := 3
@@ -20,6 +21,7 @@ const POSITION_LIMIT_R := 50
 const POSITION_LIMIT_L := -50
 const KNOCKBACK_STRENGTH := 150.0
 const coin_scene = preload("res://Scenes/coin.tscn")
+const heart_scene = preload("res://Scenes/heart.tscn")
 
 func _process(delta: float) -> void:
 	knockback_dir = Global.attack_knockback_direction
@@ -65,7 +67,10 @@ func _on_enemy_ptp_body_entered(body: Node2D) -> void:
 				var coin = coin_scene.instantiate()
 				coin.global_position = animated_sprite_2d.global_position
 				get_tree().current_scene.add_child(coin)
-			
+			elif heart_kill:
+				var heart = heart_scene.instantiate()
+				heart.global_position = animated_sprite_2d.global_position
+				get_tree().current_scene.add_child(heart)
 
 
 func _on_modulate_timer_timeout() -> void:

@@ -75,6 +75,7 @@ animation = &"Walk"
 [node name="Enemy_ptp" type="Area2D" parent="AnimatedSprite2D" unique_id=1885996862]
 position = Vector2(0, 8)
 collision_layer = 2
+collision_mask = 2
 
 [node name="Enemy" type="CollisionShape2D" parent="AnimatedSprite2D/Enemy_ptp" unique_id=674444204]
 z_index = 1
@@ -91,19 +92,19 @@ shape = SubResource("RectangleShape2D_wqfn2")
 
 [node name="RightLedgeCast" type="RayCast2D" parent="AnimatedSprite2D" unique_id=47426230]
 target_position = Vector2(18, 18)
-collision_mask = 4
+collision_mask = 8
 
 [node name="RightWallCast" type="RayCast2D" parent="AnimatedSprite2D" unique_id=2020587473]
 target_position = Vector2(17, 0)
-collision_mask = 4
+collision_mask = 8
 
 [node name="LeftWallCast" type="RayCast2D" parent="AnimatedSprite2D" unique_id=1471575674]
 target_position = Vector2(-17, 0)
-collision_mask = 4
+collision_mask = 8
 
 [node name="LeftLedgeCast" type="RayCast2D" parent="AnimatedSprite2D" unique_id=1017073653]
 target_position = Vector2(-18, 18)
-collision_mask = 4
+collision_mask = 8
 
 [node name="Modulate_timer" type="Timer" parent="." unique_id=443517987]
 wait_time = 0.3
