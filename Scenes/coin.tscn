@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dbyk03b2x7vrn" path="res://Scripts/coin.gd" id="1_jgi06"]
 [ext_resource type="Texture2D" uid="uid://bnb7cwi3m8hru" path="res://Assets/Sprites/Maptiles/monochrome_tilemap_transparent_packed.png" id="2_g537i"]
+[ext_resource type="AudioStream" uid="uid://n5dbu8drc8ib" path="res://Assets/SFX/click.wav" id="3_g537i"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_h2p6v"]
 atlas = ExtResource("2_g537i")
@@ -47,5 +48,9 @@ frame_progress = 0.13227877
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1391573643]
 shape = SubResource("CircleShape2D_1gqpt")
+
+[node name="Pickup" type="AudioStreamPlayer" parent="." unique_id=1175625929]
+unique_name_in_owner = true
+stream = ExtResource("3_g537i")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

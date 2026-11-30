@@ -405,7 +405,7 @@ one_shot = true
 
 [node name="Attack2" type="CharacterBody2D" parent="." unique_id=235053047]
 collision_layer = 7
-collision_mask = 7
+collision_mask = 71
 
 [node name="CollsionShape2D" type="CollisionShape2D" parent="Attack2" unique_id=685043722]
 position = Vector2(28, -11)

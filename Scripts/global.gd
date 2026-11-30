@@ -8,3 +8,5 @@ var health := 3
 var points := 0
 var attack_knockback_direction = 0
 var game_2 = false
+var boss_health = 20
+var boss_attackable = false

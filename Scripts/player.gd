@@ -30,6 +30,11 @@ var can_dash: bool = true
 @onready var timer: Timer = $Timer
 @onready var camera: Camera2D = $Camera2D
 @onready var movement_game_2: Node = $Movement_game_2
+@onready var jump: AudioStreamPlayer = %Jump
+@onready var dash: AudioStreamPlayer = %Dash
+@onready var hit: AudioStreamPlayer = %Hit
+@onready var pickup: AudioStreamPlayer = %Pickup
+@onready var fire: AudioStreamPlayer = %Fire
 
 
 
@@ -87,6 +92,7 @@ func _physics_process(delta: float) -> void:
 				animations.flip_h = true
 			animations.play("Jump_air")
 			double_jump -= 1
+			jump.play()
 			
 			velocity.y = JUMP_VELOCITY * jump_charge
 			velocity.x = jump_charge * JUMP_H_SPEED * launch_dir

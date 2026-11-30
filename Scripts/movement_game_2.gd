@@ -20,6 +20,11 @@ extends Node
 @onready var color_rect: ColorRect = $"../ColorRect"
 @onready var score: Label = $"../../Canvas_score/Score"
 @onready var color_rect_green: ColorRect = $"../ColorRect2"
+@onready var fire: AudioStreamPlayer = $"../../SFX/Fire"
+@onready var pickup: AudioStreamPlayer = $"../../SFX/Pickup"
+@onready var hit: AudioStreamPlayer = $"../../SFX/Hit"
+@onready var jump: AudioStreamPlayer = $"../../SFX/Jump"
+@onready var dash: AudioStreamPlayer = $"../../SFX/Dash"
 
 
 enum STATE {
@@ -102,12 +107,14 @@ func switch_state(to_state: STATE) -> void:
 			can_dash = true
 		
 		STATE.JUMP:
+			jump.play()
 			if previous_state != STATE.TURNING: 
 				animated_sprite_2d.play("Jumping")
 			player.velocity.y = JUMP_VELOCITY
 			buffer_timer_2.stop()
 		
 		STATE.DOUBLE_JUMP:
+			jump.play()
 			animated_sprite_2d.play("Double_jump") 
 			player.velocity.y = DOUBLE_JUMP_VELOCITY
 			can_double_jump = false
@@ -122,6 +129,7 @@ func switch_state(to_state: STATE) -> void:
 			is_sprinting = false
 		
 		STATE.LEDGE_CLIMB:
+			pickup.play()
 			animated_sprite_2d.play("LedgeClimb")
 			player.velocity = Vector2.ZERO
 			
@@ -129,6 +137,7 @@ func switch_state(to_state: STATE) -> void:
 			can_double_jump = true
 		
 		STATE.LEDGE_JUMP:
+			jump.play()
 			animated_sprite_2d.play("Double_jump")
 			player.velocity.y = LEDGE_JUMP_VELOCITY
 			can_dash = true
@@ -143,6 +152,7 @@ func switch_state(to_state: STATE) -> void:
 			
 			
 		STATE.WALL_JUMP:
+			jump.play()
 			animated_sprite_2d.play("Jumping")
 			player.velocity.y = WALL_JUMP_VELOCITY
 			set_facing_direction(-facing_direction)
@@ -150,11 +160,13 @@ func switch_state(to_state: STATE) -> void:
 			
 			
 		STATE.WALL_CLIMB:
+			jump.play()
 			animated_sprite_2d.play("Double_jump") # need wall_climb aniamtion
 			player.velocity.y = WALL_CLIMB_VELOCITY
 			saved_position = player.position
 			
 		STATE.DASH:
+			dash.play()
 			if dash_cool.time_left > 0:
 				active_state = previous_state
 				return
@@ -358,6 +370,7 @@ func process_state(delta: float) -> void:
 	if Input.is_action_just_pressed("attack"):
 		if attack_timer.time_left <= 0:
 			attack.visible = true
+			fire.play()
 			attack.play("Attack")
 			test.disabled = false
 			attack_timer.start()
@@ -376,6 +389,7 @@ func process_state(delta: float) -> void:
 	Global.attack_knockback_direction = facing_direction
 	if Global.health < health:
 		health = Global.health
+		hit.play()
 		update_hearts()
 		switch_state(STATE.KNOCKBACK)
 		overlay_red()
@@ -386,7 +400,9 @@ func process_state(delta: float) -> void:
 	
 	if health < Global.health:
 		Global.health = health
+		hit.play()
 		update_hearts()
+		overlay_red()
 		
 		
 			
