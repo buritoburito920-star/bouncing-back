@@ -889,6 +889,7 @@ layer_2/tile_data = PackedInt32Array(65535, 131072, 1, 0, 131072, 1, 65534, 1310
 [node name="Spikes" type="Node" parent="TileMap" unique_id=855744633]
 
 [node name="Spikes2" type="Area2D" parent="TileMap/Spikes" unique_id=1720151949]
+visible = false
 position = Vector2(8, 0)
 collision_layer = 2
 collision_mask = 2
@@ -898,6 +899,7 @@ position = Vector2(11, -716)
 shape = SubResource("RectangleShape2D_1gqpt")
 
 [node name="Spikes3" type="Area2D" parent="TileMap/Spikes" unique_id=832002467]
+visible = false
 position = Vector2(8, 0)
 collision_layer = 2
 collision_mask = 2
@@ -907,6 +909,7 @@ position = Vector2(-120, -819)
 shape = SubResource("RectangleShape2D_i6g32")
 
 [node name="Spikes4" type="Area2D" parent="TileMap/Spikes" unique_id=268659704]
+visible = false
 position = Vector2(8, 0)
 collision_layer = 2
 collision_mask = 2
@@ -916,6 +919,7 @@ position = Vector2(-79, -1039.5)
 shape = SubResource("RectangleShape2D_1l0tm")
 
 [node name="Spikes5" type="Area2D" parent="TileMap/Spikes" unique_id=1370916533]
+visible = false
 position = Vector2(8, 0)
 collision_layer = 2
 collision_mask = 2
@@ -925,6 +929,7 @@ position = Vector2(-7, -1058)
 shape = SubResource("RectangleShape2D_1l0tm")
 
 [node name="Spikes6" type="Area2D" parent="TileMap/Spikes" unique_id=156845352]
+visible = false
 position = Vector2(8, 0)
 collision_layer = 2
 collision_mask = 2
@@ -934,6 +939,7 @@ position = Vector2(65, -1076)
 shape = SubResource("RectangleShape2D_1l0tm")
 
 [node name="Spikes7" type="Area2D" parent="TileMap/Spikes" unique_id=1961687567]
+visible = false
 position = Vector2(8, 0)
 collision_layer = 2
 collision_mask = 2
@@ -943,6 +949,7 @@ position = Vector2(79.5, -1088)
 shape = SubResource("RectangleShape2D_v158k")
 
 [node name="Spikes8" type="Area2D" parent="TileMap/Spikes" unique_id=454508242]
+visible = false
 position = Vector2(8, 0)
 collision_layer = 2
 collision_mask = 2
@@ -952,6 +959,7 @@ position = Vector2(50, -1088)
 shape = SubResource("RectangleShape2D_v158k")
 
 [node name="Spikes9" type="Area2D" parent="TileMap/Spikes" unique_id=1423386086]
+visible = false
 position = Vector2(8, 0)
 collision_layer = 2
 collision_mask = 2
@@ -961,6 +969,7 @@ position = Vector2(6, -1071)
 shape = SubResource("RectangleShape2D_v158k")
 
 [node name="Spikes10" type="Area2D" parent="TileMap/Spikes" unique_id=1909726692]
+visible = false
 position = Vector2(8, 0)
 collision_layer = 2
 collision_mask = 2
@@ -970,6 +979,7 @@ position = Vector2(-21, -1071)
 shape = SubResource("RectangleShape2D_v158k")
 
 [node name="Spikes11" type="Area2D" parent="TileMap/Spikes" unique_id=334006883]
+visible = false
 position = Vector2(8, 0)
 collision_layer = 2
 collision_mask = 2
@@ -979,6 +989,7 @@ position = Vector2(-92, -1053)
 shape = SubResource("RectangleShape2D_v158k")
 
 [node name="Spikes12" type="Area2D" parent="TileMap/Spikes" unique_id=932241567]
+visible = false
 position = Vector2(8, 0)
 collision_layer = 2
 collision_mask = 2
@@ -988,6 +999,7 @@ position = Vector2(137, -1183)
 shape = SubResource("RectangleShape2D_h4fw4")
 
 [node name="Spikes13" type="Area2D" parent="TileMap/Spikes" unique_id=1638785734]
+visible = false
 position = Vector2(8, 0)
 collision_layer = 2
 collision_mask = 2
@@ -997,6 +1009,7 @@ position = Vector2(142, -1250.5)
 shape = SubResource("RectangleShape2D_ldgsr")
 
 [node name="Spikes14" type="Area2D" parent="TileMap/Spikes" unique_id=1805251394]
+visible = false
 position = Vector2(8, 0)
 collision_layer = 2
 collision_mask = 2
@@ -1006,6 +1019,7 @@ position = Vector2(-84, -1295)
 shape = SubResource("RectangleShape2D_rku1e")
 
 [node name="Spikes15" type="Area2D" parent="TileMap/Spikes" unique_id=658734628]
+visible = false
 position = Vector2(8, 0)
 collision_layer = 2
 collision_mask = 2
@@ -1015,6 +1029,7 @@ position = Vector2(-119, -1359)
 shape = SubResource("RectangleShape2D_o5yvi")
 
 [node name="Spikes" type="Area2D" parent="TileMap/Spikes" unique_id=118365200]
+visible = false
 collision_layer = 2
 collision_mask = 2
 
