@@ -15,7 +15,6 @@ extends Node
 @onready var test: CollisionShape2D = $"../Attack2/CollsionShape2D"
 @onready var modulate_timer: Timer = $"../Modulate_timer"
 @onready var knock_back_timer: Timer = $"../KnockBack_timer"
-@onready var hearts: HBoxContainer = $"../../Hearts"
 @onready var animated_sprite_2d: AnimatedSprite2D = %AnimatedSprite2D
 @onready var color_rect: ColorRect = $"../ColorRect"
 @onready var score: Label = $"../../Canvas_score/Score"
@@ -25,6 +24,8 @@ extends Node
 @onready var hit: AudioStreamPlayer = $"../../SFX/Hit"
 @onready var jump: AudioStreamPlayer = $"../../SFX/Jump"
 @onready var dash: AudioStreamPlayer = $"../../SFX/Dash"
+@onready var hearts: HBoxContainer = $"../../Hearts"
+
 
 
 enum STATE {

@@ -5,6 +5,8 @@ extends Node
 @onready var player: CharacterBody2D = $"../Player"
 @onready var animation_player: AnimationPlayer = %AnimationPlayer
 @onready var camera: Camera2D = %Camera2D
+@onready var mysterious: AudioStreamPlayer = $"../Music/Mysterious"
+@onready var hit: AudioStreamPlayer = %Hit
 
 #consts
 const FULL_HEART = 72
@@ -14,7 +16,7 @@ const EMPTY_HEART = 108
 var health := 3
 var aniamtion_played = false
 var shake_intensity = randf_range(1, 5)
-@onready var hearts_a = hearts.get_children()
+@onready var hearts_a = hearts.get_children() if hearts else []
 var current_shake_intensity = 0.0
 var shake_timer = 0.0
 
@@ -33,6 +35,7 @@ func take_damage():
 	change_hearts()
 	current_shake_intensity = randf_range(1, 5)
 	shake_timer = 0.3
+	hit.play()
 	if health <= 0:
 		timer.start()
 		Engine.time_scale = 0.5
@@ -153,5 +156,10 @@ func _on_spikes_15_body_entered(body: Node2D) -> void:
 
 
 func _on_next_game_body_entered(body: Node2D) -> void:
-	player.enter_new_area()
-	get_tree().call_deferred("change_scene_to_file", "res://Scenes/game_2.tscn")
+	if body.name == "Player":
+		player.enter_new_area()
+		get_tree().call_deferred("change_scene_to_file", "res://Scenes/game_2.tscn")
+
+
+func _on_mysterious_finished() -> void:
+	mysterious.play()

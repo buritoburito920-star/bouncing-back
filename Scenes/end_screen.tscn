@@ -3,6 +3,7 @@
 [ext_resource type="FontFile" uid="uid://c7f6yrgsgw4mh" path="res://Assets/Fonts/PixelOperator8.ttf" id="1_1gwaw"]
 [ext_resource type="Script" uid="uid://c7ai4l7cmqghy" path="res://Scripts/label.gd" id="2_bhpww"]
 [ext_resource type="Script" uid="uid://b1mbxxj64icke" path="res://Scripts/button.gd" id="3_bhpww"]
+[ext_resource type="AudioStream" uid="uid://db65xehrfuc3w" path="res://Assets/Music/Mysterious.wav" id="4_gdxnu"]
 
 [node name="End_Screen" type="Control" unique_id=421043140]
 layout_mode = 3
@@ -89,5 +90,12 @@ theme_override_fonts/font = ExtResource("1_1gwaw")
 text = "Play Again?"
 flat = true
 script = ExtResource("3_bhpww")
+
+[node name="Music" type="Node" parent="." unique_id=1889502846]
+
+[node name="Mysterious" type="AudioStreamPlayer" parent="Music" unique_id=2060015417]
+stream = ExtResource("4_gdxnu")
+volume_db = -10.0
+autoplay = true
 
 [connection signal="pressed" from="Button" to="Button" method="_on_pressed"]

@@ -955,6 +955,7 @@ shape = SubResource("WorldBoundaryShape2D_1gqpt")
 script = ExtResource("5_2g0cp")
 
 [node name="Hearts" type="HBoxContainer" parent="." unique_id=1907340381]
+unique_name_in_owner = true
 offset_right = 40.0
 offset_bottom = 40.0
 
@@ -1113,7 +1114,8 @@ offset_left = 117.0
 offset_top = 77.0
 offset_right = 419.0
 offset_bottom = 93.0
-value = 100.0
+max_value = 10.0
+value = 10.0
 rounded = true
 
 [node name="SFX" type="Label" parent="Canvas/Panel" unique_id=1155428835]
@@ -1132,7 +1134,8 @@ offset_left = 117.0
 offset_top = 102.0
 offset_right = 419.0
 offset_bottom = 118.0
-value = 100.0
+max_value = 10.0
+value = 10.0
 rounded = true
 
 [node name="Close" type="Panel" parent="Canvas/Panel" unique_id=1314699362]
@@ -1318,6 +1321,7 @@ shape = SubResource("WorldBoundaryShape2D_eljyk")
 
 [node name="Mysterious" type="AudioStreamPlayer" parent="Music" unique_id=331802662]
 stream = ExtResource("21_84ws3")
+volume_db = -10.0
 autoplay = true
 
 [node name="SFX" type="Node" parent="." unique_id=491348346]
@@ -1325,22 +1329,27 @@ autoplay = true
 [node name="Jump" type="AudioStreamPlayer" parent="SFX" unique_id=1325794]
 unique_name_in_owner = true
 stream = ExtResource("23_aycoe")
+volume_db = -10.0
 
 [node name="Dash" type="AudioStreamPlayer" parent="SFX" unique_id=1089405401]
 unique_name_in_owner = true
 stream = ExtResource("27_aycoe")
+volume_db = -10.0
 
 [node name="Hit" type="AudioStreamPlayer" parent="SFX" unique_id=1165494141]
 unique_name_in_owner = true
 stream = ExtResource("25_3h3dy")
+volume_db = -10.0
 
 [node name="Pickup" type="AudioStreamPlayer" parent="SFX" unique_id=539835475]
 unique_name_in_owner = true
 stream = ExtResource("24_aycoe")
+volume_db = -10.0
 
 [node name="Fire" type="AudioStreamPlayer" parent="SFX" unique_id=1386579229]
 unique_name_in_owner = true
 stream = ExtResource("23_3v25a")
+volume_db = -10.0
 
 [connection signal="body_entered" from="Falling_death" to="Game_maneger" method="_on_falling_death_body_entered"]
 [connection signal="pressed" from="Canvas/Settings" to="Canvas/Settings" method="_on_pressed"]
@@ -1350,3 +1359,4 @@ stream = ExtResource("23_3v25a")
 [connection signal="pressed" from="Canvas/Panel/Goto1" to="Canvas/Panel/Settings_Maneger" method="_on_goto_1_pressed"]
 [connection signal="pressed" from="Canvas/Panel/Goto2" to="Canvas/Panel/Settings_Maneger" method="_on_goto_2_pressed"]
 [connection signal="body_entered" from="Exit" to="Exit" method="_on_body_entered"]
+[connection signal="finished" from="Music/Mysterious" to="Game_maneger" method="_on_mysterious_finished"]
