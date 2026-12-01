@@ -70,6 +70,19 @@ text = "I'd appreciate a good review!"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Label4_2" type="Label" parent="Labels" unique_id=146828783]
+visible = false
+offset_left = -142.0
+offset_top = -31.0
+offset_right = 142.0
+offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("1_1gwaw")
+text = "Credits:
+Taghreed: Drawings
+Nene: Mysterious song"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Label5" type="Label" parent="Labels" unique_id=601798174]
 visible = false
 offset_left = -100.0
@@ -78,6 +91,15 @@ offset_right = 184.0
 offset_bottom = 25.0
 theme_override_fonts/font = ExtResource("1_1gwaw")
 text = "Have a nice day!"
+
+[node name="Label6" type="Label" parent="Labels" unique_id=150018501]
+visible = false
+offset_left = -70.0
+offset_top = -62.0
+offset_right = 214.0
+offset_bottom = -27.0
+theme_override_fonts/font = ExtResource("1_1gwaw")
+text = "Points: 0"
 
 [node name="Button" type="Button" parent="." unique_id=65765319]
 visible = false
